@@ -1,0 +1,2 @@
+import { defineTool } from "eve/tools"; import { z } from "zod"; import { buildAnswer } from "../lib/answer"; import type { Claim, Evidence } from "../lib/contracts";
+export default defineTool({ description: "Monta resposta estruturada com afirmações, citações e limitações verificadas.", inputSchema: z.object({ text: z.string(), claims: z.array(z.any()), evidence: z.array(z.any()), limitations: z.array(z.string()).default([]) }), async execute({ text, claims, evidence, limitations }) { return buildAnswer(text, claims as Claim[], evidence as Evidence[], limitations); } });

@@ -1,0 +1,4 @@
+import { defineHook } from "eve/hooks";
+import { machineState } from "../lib/state-machine.js";
+export default defineHook({ events: { "*"(event, ctx) { const data = "data" in event ? redact(event.data) : undefined; let machine: unknown; try { machine = redact(machineState.get()); } catch { machine = undefined; } console.info(JSON.stringify({ type: event.type, eventId: event.meta.id, at: event.meta.at, sessionId: ctx.session.id, machine, data })); } } });
+function redact(value: unknown): unknown { if (typeof value === "string") return value.length > 500 ? `${value.slice(0, 500)}…` : value; if (Array.isArray(value)) return value.map(redact); if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, /(token|secret|password|key)/i.test(k) ? "[REDACTED]" : redact(v)])); return value; }

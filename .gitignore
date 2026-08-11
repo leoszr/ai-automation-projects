@@ -1,0 +1,22 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependências e artefatos de build
+node_modules/
+dist/
+.output/
+.next/
+.vercel/
+.nitro/
+.eve/
+*.tsbuildinfo
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

@@ -1,0 +1,10 @@
+import { defineAgent } from "eve";
+
+export default defineAgent({
+  model: "openai/gpt-5.4-mini",
+  limits: {
+    maxInputTokensPerSession: 40_000,
+    maxOutputTokensPerSession: 12_000,
+    sessionTimeoutMs: 10 * 60_000,
+  },
+});

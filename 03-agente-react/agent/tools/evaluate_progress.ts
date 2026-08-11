@@ -1,0 +1,6 @@
+import { defineTool } from "eve/tools";
+import { z } from "zod";
+import { evaluateProgress } from "../lib/progress.js";
+const record = z.object({ id: z.string(), decisionId: z.string(), idempotencyKey: z.string(), status: z.enum(["succeeded", "failed", "skipped"]), startedAt: z.string(), durationMs: z.number(), input: z.unknown(), output: z.unknown().optional(), error: z.object({ kind: z.string(), message: z.string() }).optional() });
+const observation = z.object({ id: z.string(), source: z.enum(["user", "tool", "system"]), observedAt: z.string(), facts: z.array(z.string()), hypotheses: z.array(z.string()), gaps: z.array(z.string()), untrusted: z.boolean(), originalReference: z.string().optional() });
+export default defineTool({ description: "Avalia evidência verificável e detecta estagnação; nunca conclui uma tarefa sozinha.", inputSchema: z.object({ previousObservations: z.array(observation), observations: z.array(observation), previousExecutions: z.array(record), executions: z.array(record) }), async execute(input) { return evaluateProgress({ observations: input.previousObservations, executions: input.previousExecutions }, { observations: input.observations, executions: input.executions }); } });

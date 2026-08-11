@@ -1,0 +1,3 @@
+import type { Answer, Claim, Evidence } from "./contracts";
+import { citationFor, verifyClaims } from "./verify";
+export function buildAnswer(text: string, claims: Claim[], evidence: Evidence[], limitations: string[] = []): Answer { const citations = evidence.filter(e => claims.some(c => c.citationIds.includes(`cit_${e.evidenceId}`))).map(citationFor); const confidence = verifyClaims(claims, evidence); return { text, claims, citations, confidence, limitations: [...limitations, ...(confidence.accepted ? [] : ["A base disponível não sustenta todas as afirmações; consulte uma fonte autorizada."])] }; }
